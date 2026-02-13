@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مترجم برو 2026 | الاحترافي</title>
+    <style>
+        /* تعريف الألوان المريحة للعين */
+        :root {
+            --primary: #4a76a8;       /* أزرق رمادي هادئ */
+            --accent: #50c8bc;        /* أخضر تركواز ناعم */
+            --bg-page: #f9f7f2;       /* أوف وايت (كريمي) مريح */
+            --text-main: #2c3e50;     /* رمادي غامق للنصوص */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 950px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* المستطيل العلوي النحيف */
+        .header {
+            background-color: var(--primary);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .header svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        /* أدوات التحكم (اللغات) */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            background-color: #fff;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+            transition: border 0.3s;
+            min-width: 150px;
+        }
+
+        select:focus { border-color: var(--accent); }
+
+        .swap-icon { color: var(--primary); font-weight: bold; }
+
+        /* منطقة النص المزدوجة */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .text-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .text-box label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-right: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 280px;
+            padding: 18px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            resize: none;
+            font-size: 16px;
+            line-height: 1.6;
+            box-sizing: border-box;
+            background: #fcfcfc;
+            color: #444;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 8px rgba(80, 200, 188, 0.1);
+        }
+
+        textarea[readonly] {
+            background-color: #f8f9fa;
+            color: #555;
+        }
+
+        /* التذييل والأزرار */
+        .footer-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+
+        .stats { font-size: 13px; color: #888; }
+
+        .btn-group { display: flex; gap: 10px; }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-translate {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 12px rgba(80, 200, 188, 0.2);
+        }
+
+        .btn-translate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(80, 200, 188, 0.3);
+        }
+
+        .btn-copy {
+            background-color: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-copy:hover { background-color: #e5e5e5; }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+        <h1>مترجم الذكاء الاصطناعي</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="controls">
+            <select id="srcLang">
+                <option value="auto">كشف تلقائي ✨</option>
+                <option value="ar">العربية</option>
+                <option value="en">الإنجليزية</option>
+                <option value="fr">الفرنسية</option>
+                <option value="tr">التركية</option>
+                <option value="es">الإسبانية</option>
+            </select>
+            <span class="swap-icon">⇆</span>
+            <select id="destLang">
+                <option value="en">الإنجليزية</option>
+                <option value="ar" selected>العربية</option>
+                <option value="fr">الفرنسية</option>
+                <option value="de">الألمانية</option>
+            </select>
+        </div>
+
+        <div class="grid-layout">
+            <div class="text-box">
+                <label>النص المراد ترجمته</label>
+                <textarea id="inputText" placeholder="اكتب أو الصق النص الكبير هنا..."></textarea>
+            </div>
+            <div class="text-box">
+                <label>الترجمة الاحترافية</label>
+                <textarea id="outputText" readonly placeholder="ستظهر الترجمة هنا بدقة عالية..."></textarea>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <div class="stats" id="charCount">عدد الحروف: 0</div>
+            <div class="btn-group">
+                <button class="btn-copy" onclick="copyToClipboard()">نسخ</button>
+                <button class="btn-translate" id="mainBtn" onclick="performTranslation()">ترجمة فورية</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // تحديث العداد
+    const inputField = document.getElementById('inputText');
+    inputField.addEventListener('input', () => {
+        document.getElementById('charCount').innerText = `عدد الحروف: ${inputField.value.length}`;
+    });
+
+    async function performTranslation() {
+        const text = inputField.value.trim();
+        const sl = document.getElementById('srcLang').value;
+        const tl = document.getElementById('destLang').value;
+        const outputField = document.getElementById('outputText');
+        const btn = document.getElementById('mainBtn');
+
+        if (!text) {
+            alert("يرجى إدخال نص للترجمة");
+            return;
+        }
+
+        // تحسين مظهر الزر أثناء المعالجة
+        btn.disabled = true;
+        btn.innerText = "جاري المعالجة...";
+        outputField.placeholder = "يتم الآن التواصل مع محركات جوجل...";
+
+        try {
+            // استخدام Google Translate API (النسخة الأكثر دقة للنصوص الكبيرة)
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
+            
+            const response = await fetch(url);
+            if (!response.ok) throw new Error();
+            
+            const data = await response.json();
+            
+            // تجميع النص من المصفوفة لضمان ترجمة كل الفقرات
+            let fullResult = "";
+            data[0].forEach(part => {
+                if (part[0]) fullResult += part[0];
+            });
+
+            outputField.value = fullResult;
+        } catch (error) {
+            outputField.value = "خطأ: تعذر الوصول للمحرك. تأكد من اتصالك بالإنترنت.";
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "ترجمة فورية";
+        }
+    }
+
+    function copyToClipboard() {
+        const output = document.getElementById('outputText');
+        if (!output.value) return;
+        
+        output.select();
+        document.execCommand('copy');
+        
+        const copyBtn = document.querySelector('.btn-copy');
+        copyBtn.innerText = "تم النسخ! ✓";
+        setTimeout(() => copyBtn.innerText = "نسخ", 2000);
+    }
+</script>
+
+</body>
+</html>
